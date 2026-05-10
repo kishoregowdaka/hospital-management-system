@@ -1,0 +1,539 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    font-family: 'Poppins', sans-serif;
+    background:
+    radial-gradient(circle at top,
+    rgba(34,197,94,0.25),
+    transparent 35%),
+    linear-gradient(135deg,#020617,#0f172a,#111827);
+
+    color: white;
+    min-height: 100vh;
+}
+
+/* ================= NAVBAR ================= */
+
+.navbar{
+    width: 100%;
+    padding: 24px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo{
+    font-size: 32px;
+    font-weight: 700;
+    color: #4ade80;
+    letter-spacing: 1px;
+}
+
+/* ================= HERO ================= */
+
+.hero{
+    min-height: 92vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 80px;
+    padding: 40px 8% 80px;
+    flex-wrap: wrap;
+}
+
+.hero-text{
+    flex: 1;
+    min-width: 320px;
+}
+
+.hero-text h1{
+    font-size: 82px;
+    line-height: 1.05;
+    margin-bottom: 30px;
+    font-weight: 800;
+    letter-spacing: -3px;
+}
+
+.hero-text p{
+    font-size: 20px;
+    line-height: 1.9;
+    color: #cbd5e1;
+    max-width: 720px;
+    margin-bottom: 45px;
+}
+
+/* ================= BUTTONS ================= */
+
+.button-group{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+
+.button-group a{
+    text-decoration: none;
+    padding: 16px 28px;
+    border-radius: 16px;
+    font-size: 17px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+/* Primary */
+
+.button-group a:nth-child(1){
+    background: linear-gradient(135deg,#22c55e,#16a34a);
+    color: white;
+    box-shadow: 0px 10px 25px rgba(34,197,94,0.25);
+}
+
+/* Secondary */
+
+.button-group a:nth-child(2),
+.button-group a:nth-child(3),
+.button-group a:nth-child(4){
+
+    background: rgba(255,255,255,0.06);
+    color: white;
+    border: 1px solid rgba(255,255,255,0.08);
+    backdrop-filter: blur(10px);
+}
+
+.button-group a:hover{
+    transform: translateY(-4px);
+}
+
+/* ================= IMAGE ================= */
+
+.hero-image{
+    flex: 1;
+    min-width: 320px;
+    display: flex;
+    justify-content: center;
+}
+
+.hero-image img{
+    width: 100%;
+    max-width: 650px;
+    border-radius: 30px;
+    box-shadow:
+    0px 25px 60px rgba(0,0,0,0.45),
+    0px 0px 40px rgba(34,197,94,0.15);
+}
+
+/* ================= INFO SECTION ================= */
+
+.info-section{
+    padding: 120px 8%;
+}
+
+.info-section h2{
+    text-align: center;
+    font-size: 56px;
+    margin-bottom: 70px;
+    font-weight: 700;
+}
+
+.cards{
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(280px,1fr));
+    gap: 30px;
+}
+
+.card{
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    backdrop-filter: blur(12px);
+
+    padding: 40px;
+    border-radius: 28px;
+
+    transition: 0.3s;
+}
+
+.card:hover{
+    transform: translateY(-8px);
+    box-shadow: 0px 20px 40px rgba(0,0,0,0.25);
+}
+
+.card h3{
+    font-size: 28px;
+    margin-bottom: 22px;
+    color: #4ade80;
+}
+
+.card p{
+    color: #cbd5e1;
+    line-height: 2;
+    font-size: 17px;
+}
+
+/* ================= FORM PAGES ================= */
+
+.container{
+    width: 100%;
+    max-width: 700px;
+
+    margin: 70px auto;
+
+    background: rgba(255,255,255,0.05);
+
+    border: 1px solid rgba(255,255,255,0.08);
+
+    backdrop-filter: blur(14px);
+
+    padding: 55px;
+
+    border-radius: 32px;
+
+    box-shadow:
+    0px 20px 50px rgba(0,0,0,0.35);
+}
+
+/* ================= HEADINGS ================= */
+
+.container h1{
+    text-align: center;
+    font-size: 56px;
+    margin-bottom: 45px;
+    font-weight: 800;
+    letter-spacing: -2px;
+}
+
+/* ================= BACK BUTTON ================= */
+
+.container a{
+    display: inline-block;
+
+    margin-bottom: 35px;
+
+    background: rgba(255,255,255,0.08);
+
+    color: white;
+
+    text-decoration: none;
+
+    padding: 14px 24px;
+
+    border-radius: 14px;
+
+    font-weight: 600;
+
+    transition: 0.3s;
+}
+
+.container a:hover{
+    background: #22c55e;
+}
+
+/* ================= LABELS ================= */
+
+label{
+    display: block;
+    margin-bottom: 10px;
+    color: #e2e8f0;
+    font-weight: 600;
+}
+
+/* ================= INPUTS ================= */
+
+input,
+textarea,
+select{
+    width: 100%;
+
+    padding: 18px;
+
+    margin-bottom: 28px;
+
+    border-radius: 16px;
+
+    border: 1px solid rgba(255,255,255,0.08);
+
+    background: rgba(255,255,255,0.06);
+
+    color: white;
+
+    font-size: 16px;
+
+    transition: 0.3s;
+}
+
+input::placeholder,
+textarea::placeholder{
+    color: #94a3b8;
+}
+
+input:focus,
+textarea:focus,
+select:focus{
+
+    outline: none;
+
+    border-color: #22c55e;
+
+    box-shadow:
+    0px 0px 20px rgba(34,197,94,0.18);
+}
+
+/* ================= DROPDOWN OPTIONS ================= */
+
+option{
+    background: #1e293b;
+    color: white;
+}
+
+/* ================= BUTTON ================= */
+
+button{
+    width: 100%;
+
+    padding: 18px;
+
+    border: none;
+
+    border-radius: 16px;
+
+    background: linear-gradient(135deg,#22c55e,#16a34a);
+
+    color: white;
+
+    font-size: 17px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+
+    box-shadow:
+    0px 12px 30px rgba(34,197,94,0.25);
+}
+
+button:hover{
+    transform: translateY(-3px);
+}
+
+/* ================= SUCCESS ================= */
+
+.success{
+    background: rgba(34,197,94,0.12);
+
+    border: 1px solid rgba(34,197,94,0.2);
+
+    color: #4ade80;
+
+    padding: 18px;
+
+    border-radius: 16px;
+
+    margin-bottom: 30px;
+
+    font-weight: 600;
+}
+
+/* ================= RESULTS ================= */
+
+.result{
+
+    background: rgba(255,255,255,0.05);
+
+    border: 1px solid rgba(255,255,255,0.08);
+
+    padding: 30px;
+
+    border-radius: 24px;
+
+    margin-top: 28px;
+
+    line-height: 2.1;
+
+    color: #e2e8f0;
+}
+
+.result h3{
+    color: #4ade80;
+    margin-bottom: 18px;
+    font-size: 30px;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:900px){
+
+    .hero-text h1{
+        font-size: 58px;
+    }
+
+    .info-section h2{
+        font-size: 42px;
+    }
+
+    .container h1{
+        font-size: 42px;
+    }
+}
+
+@media(max-width:600px){
+
+    .hero-text h1{
+        font-size: 44px;
+    }
+
+    .hero-text p{
+        font-size: 17px;
+    }
+
+    .container{
+        padding: 35px;
+    }
+
+    .container h1{
+        font-size: 34px;
+    }
+}
+
+select{
+    appearance: none;
+}
+
+select option{
+    background-color: #1e293b;
+    color: white;
+}
+
+.error{
+
+    background: rgba(239,68,68,0.12);
+
+    border: 1px solid rgba(239,68,68,0.25);
+
+    color: #f87171;
+
+    padding: 18px;
+
+    border-radius: 16px;
+
+    margin-bottom: 30px;
+
+    font-weight: 600;
+}
+
+/* ================= FILTER BUTTONS ================= */
+
+.filter-buttons{
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 35px;
+}
+
+.filter-buttons a{
+
+    text-decoration: none;
+
+    background: rgba(255,255,255,0.06);
+
+    color: white;
+
+    padding: 12px 20px;
+
+    border-radius: 12px;
+
+    transition: 0.3s;
+
+    border: 1px solid rgba(255,255,255,0.08);
+}
+
+.filter-buttons a:hover{
+
+    background: #22c55e;
+}
+
+/* ================= APPOINTMENT CARD ================= */
+
+.appointment-card{
+
+    background: rgba(255,255,255,0.05);
+
+    border: 1px solid rgba(255,255,255,0.08);
+
+    padding: 28px;
+
+    border-radius: 22px;
+
+    margin-bottom: 24px;
+
+    transition: 0.3s;
+}
+
+.appointment-card:hover{
+
+    transform: translateY(-4px);
+
+    box-shadow:
+    0px 10px 25px rgba(0,0,0,0.2);
+}
+
+.appointment-card h3{
+
+    font-size: 28px;
+
+    margin-bottom: 18px;
+
+    color: #4ade80;
+}
+
+.appointment-card p{
+
+    margin-bottom: 10px;
+
+    color: #e2e8f0;
+
+    font-size: 17px;
+}
+
+/* ================= STATUS BADGES ================= */
+
+.completed{
+
+    background: rgba(34,197,94,0.18);
+
+    color: #4ade80;
+
+    padding: 8px 16px;
+
+    border-radius: 999px;
+
+    font-weight: 700;
+}
+
+.pending{
+
+    background: rgba(250,204,21,0.15);
+
+    color: #facc15;
+
+    padding: 8px 16px;
+
+    border-radius: 999px;
+
+    font-weight: 700;
+}
+
+.approved{
+
+    background: rgba(59,130,246,0.15);
+
+    color: #60a5fa;
+
+    padding: 8px 16px;
+
+    border-radius: 999px;
+
+    font-weight: 700;
+}
