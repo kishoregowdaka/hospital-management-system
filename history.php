@@ -1,4 +1,6 @@
 <?php
+include 'auth.php';
+requireRole(['admin', 'doctor', 'reception']);
 include 'db.php';
 ?>
 
@@ -17,7 +19,10 @@ include 'db.php';
 
 <div class="container">
 
-    <a href="index.php">← Back to Home</a>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
+        <a href="index.php">← Back to Home</a>
+        <a href="logout.php" style="color:#ef4444;font-size:14px;">Logout</a>
+    </div>
 
     <h1>Search Patient History</h1>
 
@@ -40,36 +45,27 @@ include 'db.php';
 
         $phone = $_GET['phone'];
 
-        $sql = "
-        SELECT
-            p.name AS patient_name,
-            p.age,
-            p.gender,
-            d.name AS doctor_name,
-            h.name AS center_name,
-            v.visit_date,
-            v.diagnosis,
-            t.medicine,
-            t.dosage
-
-        FROM Visit v
-
-        JOIN Patient p
-        ON v.patient_id = p.patient_id
-
-        JOIN Doctor d
-        ON v.doctor_id = d.doctor_id
-
-        JOIN Health_Center h
-        ON v.center_id = h.center_id
-
-        JOIN Treatment t
-        ON v.visit_id = t.visit_id
-
-        WHERE p.phone = '$phone'
-        ";
-
-        $result = mysqli_query($conn, $sql);
+        $stmt = $conn->prepare("
+            SELECT
+                p.name AS patient_name,
+                p.age,
+                p.gender,
+                d.name AS doctor_name,
+                h.name AS center_name,
+                v.visit_date,
+                v.diagnosis,
+                t.medicine,
+                t.dosage
+            FROM Visit v
+            JOIN Patient p ON v.patient_id = p.patient_id
+            JOIN Doctor d ON v.doctor_id = d.doctor_id
+            JOIN Health_Center h ON v.center_id = h.center_id
+            LEFT JOIN Treatment t ON v.visit_id = t.visit_id
+            WHERE p.phone = ?
+        ");
+        $stmt->bind_param("s", $phone);
+        $stmt->execute();
+        $result = $stmt->get_result();
 
         while ($row = mysqli_fetch_assoc($result)) {
 

@@ -1,4 +1,6 @@
 <?php
+include 'auth.php';
+requireRole(['admin', 'reception']);
 include 'db.php';
 
 $message = "";
@@ -12,27 +14,14 @@ if(isset($_POST['submit'])){
     $phone = $_POST['phone'];
     $address = $_POST['address'];
 
-    $sql = "INSERT INTO Patient
-            (name, age, gender, phone, address)
+    $stmt = $conn->prepare("INSERT INTO Patient (name, age, gender, phone, address) VALUES (?, ?, ?, ?, ?)");
+    $stmt->bind_param("sisss", $name, $age, $gender, $phone, $address);
 
-            VALUES
-            ('$name',
-             '$age',
-             '$gender',
-             '$phone',
-             '$address')";
-
-    try{
-
-        if(mysqli_query($conn, $sql)){
-
+    try {
+        if ($stmt->execute()) {
             $message = "Patient Registered Successfully";
         }
-
-    }
-
-    catch(mysqli_sql_exception $e){
-
+    } catch (mysqli_sql_exception $e) {
         $error = "Invalid patient data. Age must be positive and values must be valid.";
     }
 }
@@ -53,9 +42,10 @@ if(isset($_POST['submit'])){
 
 <div class="container">
 
-    <a href="index.php">
-        ← Back to Home
-    </a>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
+        <a href="index.php">← Back to Home</a>
+        <a href="logout.php" style="color:#ef4444;font-size:14px;">Logout</a>
+    </div>
 
     <h1>Patient Registration</h1>
 

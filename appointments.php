@@ -1,39 +1,35 @@
 <?php
+include 'auth.php';
+requireRole(['admin', 'doctor', 'reception']);
 include 'db.php';
 
 $status_filter = "";
 
-if(isset($_GET['status'])){
-
+if (isset($_GET['status'])) {
     $status_filter = $_GET['status'];
 }
 
 $sql = "
-
-SELECT
-
-Appointment.appointment_id,
-Patient.name AS patient_name,
-Doctor.name AS doctor_name,
-Appointment.appointment_date,
-Appointment.status
-
-FROM Appointment
-
-JOIN Patient
-ON Appointment.patient_id = Patient.patient_id
-
-JOIN Doctor
-ON Appointment.doctor_id = Doctor.doctor_id
-
+    SELECT
+        Appointment.appointment_id,
+        Patient.name AS patient_name,
+        Doctor.name AS doctor_name,
+        Appointment.appointment_date,
+        Appointment.status
+    FROM Appointment
+    JOIN Patient ON Appointment.patient_id = Patient.patient_id
+    JOIN Doctor ON Appointment.doctor_id = Doctor.doctor_id
 ";
 
-if($status_filter != ""){
-
-    $sql .= " WHERE Appointment.status='$status_filter'";
+if ($status_filter != "") {
+    $sql .= " WHERE Appointment.status = ?";
+    $stmt = $conn->prepare($sql);
+    $stmt->bind_param("s", $status_filter);
+    $stmt->execute();
+    $result = $stmt->get_result();
+} else {
+    $result = mysqli_query($conn, $sql);
 }
-
-$result = mysqli_query($conn, $sql);
 ?>
 
 <!DOCTYPE html>
@@ -51,9 +47,10 @@ $result = mysqli_query($conn, $sql);
 
 <div class="container">
 
-    <a href="index.php">
-        ← Back to Home
-    </a>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
+        <a href="index.php">← Back to Home</a>
+        <a href="logout.php" style="color:#ef4444;font-size:14px;">Logout</a>
+    </div>
 
     <h1>Appointments</h1>
 
@@ -73,6 +70,10 @@ $result = mysqli_query($conn, $sql);
 
         <a href="appointments.php?status=Completed">
             Completed
+        </a>
+
+        <a href="appointments.php?status=Cancelled">
+            Cancelled
         </a>
 
     </div>

@@ -1,4 +1,6 @@
 <?php
+include 'auth.php';
+requireRole(['admin', 'reception']);
 include 'db.php';
 
 $message = "";
@@ -9,16 +11,10 @@ if(isset($_POST['submit'])){
     $doctor_id = $_POST['doctor_id'];
     $appointment_date = $_POST['appointment_date'];
 
-    $sql = "INSERT INTO Appointment
-            (patient_id, doctor_id, appointment_date, status)
+    $stmt = $conn->prepare("INSERT INTO Appointment (patient_id, doctor_id, appointment_date, status) VALUES (?, ?, ?, 'Pending')");
+    $stmt->bind_param("iis", $patient_id, $doctor_id, $appointment_date);
 
-            VALUES
-            ('$patient_id',
-             '$doctor_id',
-             '$appointment_date',
-             'Pending')";
-
-    if(mysqli_query($conn, $sql)){
+    if ($stmt->execute()) {
         $message = "Appointment Scheduled Successfully";
     }
 }
@@ -39,9 +35,10 @@ if(isset($_POST['submit'])){
 
 <div class="container">
 
-    <a href="index.php">
-        ← Back to Home
-    </a>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
+        <a href="index.php">← Back to Home</a>
+        <a href="logout.php" style="color:#ef4444;font-size:14px;">Logout</a>
+    </div>
 
     <h1>Schedule Appointment</h1>
 

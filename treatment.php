@@ -1,4 +1,6 @@
 <?php
+include 'auth.php';
+requireRole(['admin', 'doctor']);
 include 'db.php';
 
 $message = "";
@@ -9,16 +11,10 @@ if(isset($_POST['submit'])){
     $medicine = $_POST['medicine'];
     $dosage = $_POST['dosage'];
 
-    $sql = "INSERT INTO Treatment
-            (visit_id, medicine, dosage)
+    $stmt = $conn->prepare("INSERT INTO Treatment (visit_id, medicine, dosage) VALUES (?, ?, ?)");
+    $stmt->bind_param("iss", $visit_id, $medicine, $dosage);
 
-            VALUES
-            ('$visit_id',
-             '$medicine',
-             '$dosage')";
-
-    if(mysqli_query($conn, $sql)){
-
+    if ($stmt->execute()) {
         $message = "Treatment Added Successfully";
     }
 }
@@ -39,9 +35,10 @@ if(isset($_POST['submit'])){
 
 <div class="container">
 
-    <a href="index.php">
-        ← Back to Home
-    </a>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
+        <a href="index.php">← Back to Home</a>
+        <a href="logout.php" style="color:#ef4444;font-size:14px;">Logout</a>
+    </div>
 
     <h1>Add Treatment</h1>
 
